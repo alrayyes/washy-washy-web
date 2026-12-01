@@ -90,7 +90,7 @@ bun run lint         # biome check .
 bun run lint:fix     # biome check --write .
 bun run lint:md       # prettier --check + markdownlint-cli2
 bun run lint:yaml     # prettier --check
-bun run lint:prose    # vale, error-level only (bun run prose:sync first)
+bun run lint:prose    # vale, error-level only, needs Docker
 scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker (or ltex-cli-plus on PATH)
 ```
 
@@ -107,11 +107,12 @@ needs longer, such as one that renders a PDF or mounts a component, sets a
 one-minute timeout with `setDefaultTimeout`. Give a new slow test one rather than
 skipping the hook.
 
-The Vale pre-commit job only reads the staged Markdown and never touches the
-network. The pinned binary in `.tools/` and the style packages come from
-`bun run prose:sync`; the first `pre-push` runs it for you if you haven't, so
-run it yourself before your first commit that touches Markdown, and again to
-refresh the packages.
+`scripts/vale.sh` runs Vale from a
+[container image](https://github.com/alrayyes/vale) that carries both style
+packages, so committing Markdown needs Docker too, and nothing downloads Vale or
+its styles. The pre-commit job reads only the staged Markdown.
+`.github/vale/Dockerfile` is the one place the image is pinned, and Dependabot
+bumps it there.
 
 ```sh
 bun run prepare       # lefthook install, run automatically after bun install
