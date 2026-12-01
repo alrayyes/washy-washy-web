@@ -53,7 +53,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.8",
     "@codecov/astro-plugin": "2.0.1",
     "@commitlint/cli": "21.2.4",
