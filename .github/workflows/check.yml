@@ -143,12 +143,13 @@ jobs:
         id: changed
         run: |
           BASE="${{ github.event.pull_request.base.sha || 'HEAD~1' }}"
-          FILES=$(git diff --name-only --diff-filter=ACMR "$BASE" -- \
+          # Captured first: in a pipe, a failed diff reads as "nothing changed".
+          DIFF=$(git diff --name-only --diff-filter=ACMR "$BASE" -- \
               src/lib src/i18n \
               src/components/ProgramDial.svelte src/components/IronDial.svelte \
               src/components/SectionHeading.svelte \
-              src/components/Sheet.svelte src/components/CardActions.svelte \
-            | grep -E '\.(tsx?|svelte)$' || true)
+              src/components/Sheet.svelte src/components/CardActions.svelte)
+          FILES=$(grep -E '\.(tsx?|svelte)$' <<<"$DIFF" || true)
           {
             echo "files<<STRYKER_FILES_EOF"
             echo "$FILES"
