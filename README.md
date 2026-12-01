@@ -65,7 +65,7 @@ bun run test:e2e   # Playwright, against a real astro build
 
 ## Screenshots
 
-Every page except the footer's legal pages, taken from the latest release. The images follow your GitHub colour scheme.
+Every page except the footer's legal pages, taken from the latest release. The images follow your GitHub theme.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/alrayyes/washy-washy-web/releases/latest/download/home-dark.png" />
