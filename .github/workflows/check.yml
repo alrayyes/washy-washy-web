@@ -340,7 +340,8 @@ jobs:
     steps:
       - run: apk add --no-cache bash git
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: vale sync
+      - run: ./scripts/test-sync-vale-styles.sh
+      - run: ./scripts/sync-vale-styles.sh
       # The same selection as `bun run lint:prose:advice`.
       - run: vale --glob='!{styles/**,CHANGELOG.md}' .
 

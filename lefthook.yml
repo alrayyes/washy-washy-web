@@ -92,10 +92,13 @@ pre-push:
       run: bun run check
     - name: test
       run: bun run test
+    # A fake vale and sleep, so it needs no network.
+    - name: vale-sync-test
+      run: ./scripts/test-sync-vale-styles.sh
     # Installs the pinned binary and style packages when they're missing, so
     # a push is where the download happens, not a commit.
     - name: vale
-      run: bun run scripts/install-vale.ts && { test -d styles/Google || .tools/vale sync; } && bun run lint:prose
+      run: bun run prose:sync && bun run lint:prose
     - name: ltex
       glob: "*.md"
       run: scripts/lint-ltex.sh

@@ -24,7 +24,7 @@
     "mutation": "stryker run",
     "prepare": "lefthook install",
     "preview": "astro preview",
-    "prose:sync": "bun run scripts/install-vale.ts && .tools/vale sync",
+    "prose:sync": "bun run scripts/install-vale.ts && PATH=\".tools:$PATH\" ./scripts/sync-vale-styles.sh",
     "readme:shots": "bun scripts/capture-readme-shots.ts",
     "test": "bun --conditions=browser test test/",
     "test:e2e": "playwright test",

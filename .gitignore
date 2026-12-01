@@ -50,6 +50,7 @@ blob-report
 .tools
 styles/Google
 styles/proselint
+styles/.vale-packages
 
 # assembled reports (scripts/assemble-reports.ts) and the artifacts it reads
 site
