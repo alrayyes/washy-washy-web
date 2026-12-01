@@ -13,7 +13,8 @@ you need to actually get a checkout running.
 bun install
 ```
 
-[gitleaks](https://github.com/gitleaks/gitleaks) has to be on your `PATH`. It
+[gitleaks](https://github.com/gitleaks/gitleaks) runs from the image
+`.github/gitleaks/Dockerfile` pins, so Docker has to be running. It
 scans the staged changes on every commit and the whole history on every push,
 and CI scans the whole history again on every pull request.
 
