@@ -1,5 +1,12 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.54.3](https://github.com/alrayyes/washy-washy-web/compare/v1.54.2...v1.54.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump svelte from 5.59.0 to 5.59.1 ([#503](https://github.com/alrayyes/washy-washy-web/issues/503)) ([f81c4ed](https://github.com/alrayyes/washy-washy-web/commit/f81c4edb7c50285f1a7beb810db9872d22f6ed00))
+
 ## [1.54.2](https://github.com/alrayyes/washy-washy-web/compare/v1.54.1...v1.54.2) (2026-11-27)
 
 
