@@ -54,7 +54,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@codecov/astro-plugin": "2.0.1",
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
@@ -70,12 +70,12 @@
     "happy-dom": "21.0.4",
     "lefthook": "2.2.2",
     "markdownlint-cli2": "0.24.2",
-    "oxlint": "1.94.0",
+    "oxlint": "1.95.0",
     "pdf-lib": "1.17.1",
     "prettier": "3.10.1",
     "sharp": "0.35.5",
     "sort-package-json": "4.1.0",
     "typescript": "6.0.3",
-    "wrangler": "4.166.0"
+    "wrangler": "4.168.0"
   }
 }
