@@ -34,6 +34,8 @@ npm view @react-pdf/renderer@<version> dependencies
 
 Removing the override reproduces the crash in `bun test --conditions=browser` (`test/webmcp.test.ts`, the `washy_export_pdf` tests), so that run is the guard. Keep this section while the override stands, and delete it with the override.
 
+## The `ws` override
+
 The `ws` override is 8.23.0 because `miniflare`, under `wrangler`, pins the vulnerable 8.21.0 exactly. Drop it once a `wrangler` release asks for a patched `ws` and `bun audit` stays clean without it.
 
 ## Architecture
