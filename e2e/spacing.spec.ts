@@ -24,6 +24,15 @@ test("a padded card passes", async ({ page }) => {
   ).toEqual([]);
 });
 
+test("a compact chip with 2px of vertical padding passes, and one with none is named", async ({
+  page,
+}) => {
+  const chip = (pad: string) =>
+    `<span id="chip" style="display:inline-block;background:#eee;padding:${pad};margin:16px;font-size:12px">New</span>`;
+  expect(await problems(page, chip("2px 6px"))).toEqual([]);
+  expect((await problems(page, chip("0 6px"))).join("\n")).toContain("span#chip");
+});
+
 test("a card with a border on every side and no padding is named", async ({ page }) => {
   const found = await problems(
     page,
