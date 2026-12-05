@@ -53,9 +53,12 @@ export async function findSpacingProblems(
           !ignored(el)
         );
       };
-      // Transparent in rgb(), rgba(), and the space-separated `/ 0` form.
+      // Zero alpha, in the comma form `rgba(r, g, b, 0)` or the space form `rgb(r g b / 0)`. The
+      // alpha is anchored on `rgba(` or `/` because an opaque `rgb(255, 0, 0)` also ends in `0)`.
       const transparent = (colour: string) =>
-        colour === "transparent" || /(?:,\s*|\/\s*)0(?:\.0+)?\)$/.test(colour);
+        colour === "transparent" ||
+        /^rgba\(.*,\s*0(?:\.0+)?\)$/.test(colour) ||
+        /\/\s*0(?:\.0+)?\)$/.test(colour);
       const hasSurface = (el: Element) => {
         const style = getComputedStyle(el);
         const visibleBg = !transparent(style.backgroundColor) || style.backgroundImage !== "none";

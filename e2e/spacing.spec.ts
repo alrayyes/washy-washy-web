@@ -156,3 +156,13 @@ test("an ignored selector, and everything inside it, is left out", async ({ page
   expect((await problems(page, body)).length).toBeGreaterThan(0);
   expect(await problems(page, body, ["#badge"])).toEqual([]);
 });
+
+test("an opaque colour whose last channel is zero is still a surface", async ({ page }) => {
+  for (const colour of ["rgb(255,0,0)", "rgb(0,128,0)", "rgb(238,238,0)"]) {
+    const found = await problems(
+      page,
+      `<div id="card" style="background:${colour};margin:16px">Flush</div>`,
+    );
+    expect(found.join("\n"), colour).toContain("div#card");
+  }
+});
