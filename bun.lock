@@ -11,7 +11,7 @@
         "@fontsource-variable/space-grotesk": "5.3.0",
         "@mcp-b/webmcp-polyfill": "6.2.0",
         "@tailwindcss/vite": "4.3.5",
-        "@washy-washy/core": "1.6.4",
+        "@washy-washy/core": "2.0.1",
         "@washy-washy/pdf": "2.6.6",
         "astro": "7.4.13",
         "svelte": "5.59.2",
@@ -877,7 +877,7 @@
 
     "@w3c/webmcp-polyfill": ["@w3c/webmcp-polyfill@0.1.0", "", { "dependencies": { "webmcp-types": "^0.1.9" } }, "sha512-FNzmob4B72T9cHDVODskyFjNi0JaZgcD1U0eFmuc2J4o3Lr5k1xabZ5rjw1AuvzgvdxRfvNr9FHUP9yG1s/StA=="],
 
-    "@washy-washy/core": ["@washy-washy/core@1.6.4", "", { "dependencies": { "csv-parse": "7.0.3" } }, "sha512-PkQ5JX+lbN3yjsNM44Fs1+YUQ7XAptyDQk+V7mDw6ftfjeHeclCJsWVmcwd1/mPnjz1yrA/in9pb99It6nbyPA=="],
+    "@washy-washy/core": ["@washy-washy/core@2.0.1", "", {}, "sha512-P/zHU8tjoN+Y1q5bMy4HlQExe8xdUkzAFONEY+1MIyqoC8CvbNBTSlX3nG61UljU0i4UzRyZE1687NUAgdCclA=="],
 
     "@washy-washy/pdf": ["@washy-washy/pdf@2.6.6", "", { "dependencies": { "@react-pdf/renderer": "4.7.0", "@washy-washy/core": "2.0.1", "react": "19.3.1" } }, "sha512-J+bn/URy/CjfR6ncI+oD8riINElDuYtZuoa+hJGZVhXNdk6XYGksC7u2+QF8mlAYtGpMKrxrGY5cviDG3SDGiQ=="],
 
@@ -1084,8 +1084,6 @@
     "css-what": ["css-what@7.0.0", "", {}, "sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ=="],
 
     "csso": ["csso@5.0.5", "", { "dependencies": { "css-tree": "~2.2.0" } }, "sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ=="],
-
-    "csv-parse": ["csv-parse@7.0.3", "", {}, "sha512-YFd3QM/yo17vH91L1IOZuvl09zM0zEEtdfTcOCKWcMdM++MNaQSyp09slXyFCLaPXvHstQFx/xC8myiFHSMUvw=="],
 
     "data-uri-to-buffer": ["data-uri-to-buffer@8.0.0", "", {}, "sha512-6UHfyCux51b8PTGDgveqtz1tvphBku5DrMKKJbFAZAJOI2zsjDpDoYE1+QGj7FOMS4BdTFNJsJiR3zEB0xH0yQ=="],
 
@@ -2398,8 +2396,6 @@
     "@vscode/emmet-helper/jsonc-parser": ["jsonc-parser@2.3.1", "", {}, "sha512-H8jvkz1O50L3dMZCsLqiuB2tA7muqbSg1AtGEkN0leAqGjsUzDJir3Zwr02BhqdcITPg3ei3mZ+HjMocAknhhg=="],
 
     "@vscode/emmet-helper/vscode-uri": ["vscode-uri@3.1.0", "", {}, "sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ=="],
-
-    "@washy-washy/pdf/@washy-washy/core": ["@washy-washy/core@2.0.1", "", {}, "sha512-P/zHU8tjoN+Y1q5bMy4HlQExe8xdUkzAFONEY+1MIyqoC8CvbNBTSlX3nG61UljU0i4UzRyZE1687NUAgdCclA=="],
 
     "accepts/negotiator": ["negotiator@0.6.3", "", {}, "sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg=="],
 
