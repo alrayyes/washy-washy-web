@@ -1,5 +1,15 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.54.4](https://github.com/alrayyes/washy-washy-web/compare/v1.54.3...v1.54.4) (2026-12-05)
+
+
+### Bug Fixes
+
+* **deps:** bump @astrojs/starlight from 0.43.1 to 0.43.2 ([#523](https://github.com/alrayyes/washy-washy-web/issues/523)) ([4b1e22a](https://github.com/alrayyes/washy-washy-web/commit/4b1e22a0a2ac96ea1fbc4c1630875bde7cb5c9e9))
+* **deps:** bump @washy-washy/core from 1.6.4 to 2.0.1 ([#528](https://github.com/alrayyes/washy-washy-web/issues/528)) ([5f96ab8](https://github.com/alrayyes/washy-washy-web/commit/5f96ab8b0a914d8eabf5b8cd6743bb76539457a2))
+* **deps:** bump @washy-washy/pdf from 2.6.4 to 2.6.6 ([#525](https://github.com/alrayyes/washy-washy-web/issues/525)) ([5295bf9](https://github.com/alrayyes/washy-washy-web/commit/5295bf9e3e30d8bb6fe7bcf8f0536a56f02adaa6))
+* **deps:** bump svelte from 5.59.1 to 5.59.2 ([#524](https://github.com/alrayyes/washy-washy-web/issues/524)) ([1d70c6a](https://github.com/alrayyes/washy-washy-web/commit/1d70c6af75c24a4f4b10cf44989c142cfa3f1ee4))
+
 ## [1.54.3](https://github.com/alrayyes/washy-washy-web/compare/v1.54.2...v1.54.3) (2026-12-01)
 
 
