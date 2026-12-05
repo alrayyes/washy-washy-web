@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./a11y";
-import { gotoHome, PHONE } from "./mobile-support";
+import { DESKTOP, gotoHome, PHONE } from "./mobile-support";
 import { expectSpacing } from "./spacing";
 
 test.use({ viewport: PHONE });
@@ -31,7 +31,7 @@ test("the home page has no missing padding or touching controls on a phone", asy
 });
 
 test("the home page has no missing padding or touching controls on a desktop", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize(DESKTOP);
   await gotoHome(page);
   await expectSpacing(page.locator("body"));
 });
