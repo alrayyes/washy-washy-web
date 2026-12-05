@@ -104,7 +104,12 @@ export async function findSpacingProblems(
             bottom: box.bottom - text.bottom,
           };
           // A negative gap is text outside the box (clipped or screen-reader-only), not cramped text.
-          const flush = Object.entries(gaps).filter(([, gap]) => gap >= -1 && gap < minInset);
+          // Vertically the text rect is the font's content area, with the line's leading outside it, so
+          // a compact chip with 2px of padding still has air; only half the inset counts as cramped.
+          const flush = Object.entries(gaps).filter(
+            ([side, gap]) =>
+              gap >= -1 && gap < (side === "top" || side === "bottom" ? minInset / 2 : minInset),
+          );
           if (flush.length > 0) {
             problems.push(
               `${label(el)}: text is flush against its ${flush.map(([side]) => side).join("/")} edge`,
