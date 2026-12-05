@@ -12,7 +12,7 @@
         "@mcp-b/webmcp-polyfill": "6.2.0",
         "@tailwindcss/vite": "4.3.5",
         "@washy-washy/core": "1.6.4",
-        "@washy-washy/pdf": "2.6.4",
+        "@washy-washy/pdf": "2.6.6",
         "astro": "7.4.13",
         "svelte": "5.59.2",
         "tailwindcss": "4.3.5",
@@ -879,7 +879,7 @@
 
     "@washy-washy/core": ["@washy-washy/core@1.6.4", "", { "dependencies": { "csv-parse": "7.0.3" } }, "sha512-PkQ5JX+lbN3yjsNM44Fs1+YUQ7XAptyDQk+V7mDw6ftfjeHeclCJsWVmcwd1/mPnjz1yrA/in9pb99It6nbyPA=="],
 
-    "@washy-washy/pdf": ["@washy-washy/pdf@2.6.4", "", { "dependencies": { "@react-pdf/renderer": "4.7.0", "@washy-washy/core": "1.5.0", "react": "19.2.8" } }, "sha512-RklvI5MC9s+qvdGoAtI+z2YvQrAYfY1xj3Uss00vMBYNWkBplVmCrS5V5vHgAxwXbE4oUsQiwltdPrnIIUpljg=="],
+    "@washy-washy/pdf": ["@washy-washy/pdf@2.6.6", "", { "dependencies": { "@react-pdf/renderer": "4.7.0", "@washy-washy/core": "2.0.1", "react": "19.3.1" } }, "sha512-J+bn/URy/CjfR6ncI+oD8riINElDuYtZuoa+hJGZVhXNdk6XYGksC7u2+QF8mlAYtGpMKrxrGY5cviDG3SDGiQ=="],
 
     "abort-controller": ["abort-controller@3.0.0", "", { "dependencies": { "event-target-shim": "^5.0.0" } }, "sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg=="],
 
@@ -1873,7 +1873,7 @@
 
     "re2js": ["re2js@2.9.1", "", {}, "sha512-JIT3bEEUZTOR2YS1walNEIfH4cF/cQeZcBUFq7ldqO6lR6g0X5CBq/S8rsa9omzZcsNf8qc36jCkWpKKtncrZg=="],
 
-    "react": ["react@19.2.8", "", {}, "sha512-PWaYA1L/q9u2u7xYQi+Y3L3Yfnie7XyLeaJICV1MGD6LprsBxcAqGjYyr0eY3p+QdsA+x/Irkt4Qif8D63+Sbw=="],
+    "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
 
     "react-is": ["react-is@16.13.1", "", {}, "sha512-24e6ynE2H+OKt4kqsOvNd8kBpV65zoxbA4BVsEOB3ARVWQki/DHzaUoC5KuON/BiccDaCCTZBuOcfZs70kR8bQ=="],
 
@@ -2405,7 +2405,7 @@
 
     "@vscode/emmet-helper/vscode-uri": ["vscode-uri@3.1.0", "", {}, "sha512-/BpdSx+yCQGnCvecbyXdxHDkuk55/G3xwnC0GqY4gmQ3j+A+g8kzzgB4Nk/SINjqn6+waqw3EgbVF2QKExkRxQ=="],
 
-    "@washy-washy/pdf/@washy-washy/core": ["@washy-washy/core@1.5.0", "", { "dependencies": { "csv-parse": "7.0.2" } }, "sha512-5/sZqWHxwteAKqkzex1AjdfIRLTJItmXMd3reWaPdgXTA9geb56ExMSJ1kVtS4gh2Xd8w9NOMiVBYZe3R8ibCw=="],
+    "@washy-washy/pdf/@washy-washy/core": ["@washy-washy/core@2.0.1", "", {}, "sha512-P/zHU8tjoN+Y1q5bMy4HlQExe8xdUkzAFONEY+1MIyqoC8CvbNBTSlX3nG61UljU0i4UzRyZE1687NUAgdCclA=="],
 
     "accepts/negotiator": ["negotiator@0.6.3", "", {}, "sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg=="],
 
@@ -2800,8 +2800,6 @@
     "@sentry/bundler-plugins/oxc-parser/@oxc-parser/binding-win32-x64-msvc": ["@oxc-parser/binding-win32-x64-msvc@0.152.0", "", { "os": "win32", "cpu": "x64" }, "sha512-sw0M80/dn9rcpu+Rqqph/C+MjvDDce6MlXmFjsNQtPEymha0eJy3ml6+foSUTqFfpDIDyHZZ4eoJ43IoMe8bJw=="],
 
     "@sentry/bundler-plugins/oxc-parser/@oxc-project/types": ["@oxc-project/types@0.152.0", "", {}, "sha512-oM/5rLBm2tPkg0iBgkH/FOeR3PCDpY19GTgAZjMFM8h9WI9VW7cLgzp6nwtarYKmovavIQZ+Fe/RKX/8C8O/Rw=="],
-
-    "@washy-washy/pdf/@washy-washy/core/csv-parse": ["csv-parse@7.0.2", "", {}, "sha512-uKZghv9UmPkMVLYy//KZ9HFAIJsl7wkhoEdIL0+rhuSY9pZQlhaeGEDPIe+/w7eh81MOql8Q/9+inAGWG6ZHYA=="],
 
     "body-parser/debug/ms": ["ms@2.0.0", "", {}, "sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A=="],
 
