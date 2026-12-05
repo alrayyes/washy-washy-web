@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { expectNoA11yViolations } from "./a11y";
-import { gotoHome, PHONE } from "./mobile-support";
+import { DESKTOP, gotoHome, PHONE } from "./mobile-support";
+import { expectSpacing } from "./spacing";
 
 test.use({ viewport: PHONE });
 
@@ -22,4 +23,15 @@ test("a card's programme, temperature and spin show on the first screen, without
 test("the redesigned home page passes the axe scan", async ({ page }) => {
   await gotoHome(page);
   await expectNoA11yViolations(page);
+});
+
+test("the home page has no missing padding or touching controls on a phone", async ({ page }) => {
+  await gotoHome(page);
+  await expectSpacing(page.locator("body"));
+});
+
+test("the home page has no missing padding or touching controls on a desktop", async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await gotoHome(page);
+  await expectSpacing(page.locator("body"));
 });

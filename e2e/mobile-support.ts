@@ -3,6 +3,9 @@ import { expect, type Locator, type Page } from "@playwright/test";
 /** The phone this redesign is measured on (#288): 390 wide, an iPhone 14's height. */
 export const PHONE = { width: 390, height: 844 };
 
+/** A common laptop viewport, for the desktop half of a journey. */
+export const DESKTOP = { width: 1280, height: 800 };
+
 /** Same hydration gate as sheet.spec.ts: an interaction before it never reaches Svelte. */
 export async function gotoHome(page: Page) {
   await page.goto("/");
