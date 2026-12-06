@@ -12,7 +12,7 @@
         "@mcp-b/webmcp-polyfill": "6.2.0",
         "@tailwindcss/vite": "4.3.5",
         "@washy-washy/core": "2.0.1",
-        "@washy-washy/pdf": "2.6.6",
+        "@washy-washy/pdf": "2.6.7",
         "astro": "7.4.13",
         "svelte": "5.59.2",
         "tailwindcss": "4.3.5",
@@ -878,7 +878,7 @@
 
     "@washy-washy/core": ["@washy-washy/core@2.0.1", "", {}, "sha512-P/zHU8tjoN+Y1q5bMy4HlQExe8xdUkzAFONEY+1MIyqoC8CvbNBTSlX3nG61UljU0i4UzRyZE1687NUAgdCclA=="],
 
-    "@washy-washy/pdf": ["@washy-washy/pdf@2.6.6", "", { "dependencies": { "@react-pdf/renderer": "4.7.0", "@washy-washy/core": "2.0.1", "react": "19.3.1" } }, "sha512-J+bn/URy/CjfR6ncI+oD8riINElDuYtZuoa+hJGZVhXNdk6XYGksC7u2+QF8mlAYtGpMKrxrGY5cviDG3SDGiQ=="],
+    "@washy-washy/pdf": ["@washy-washy/pdf@2.6.7", "", { "dependencies": { "@react-pdf/renderer": "4.7.0", "@washy-washy/core": "2.0.1", "react": "19.3.1" } }, "sha512-vW4cAj8/zmzXrg9RFA1KobAzvs5gYI3LMSO7rOE+sp3szMQitCRPiR9dJC1F/gITpIn5gh0atr48LvFsuRW0/w=="],
 
     "abort-controller": ["abort-controller@3.0.0", "", { "dependencies": { "event-target-shim": "^5.0.0" } }, "sha512-h8lQ8tacZYnR3vNQTgibj+tODHI5/+l06Au2Pcriv/Gmet0eaj4TwWH41sO9wnHDiQsEj19q0drzdWdeAHtweg=="],
 
