@@ -60,7 +60,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@happy-dom/global-registrator": "21.0.4",
-    "@hughescr/stryker-bun-runner": "1.7.2",
+    "@hughescr/stryker-bun-runner": "1.8.2",
     "@lhci/cli": "0.16.1",
     "@playwright/test": "1.65.1",
     "@shadcn/lint": "0.2.5",
