@@ -12,12 +12,19 @@
       "!**/.wrangler",
       "!**/reports",
       "!.claude/worktrees",
-      "!.claude/settings.local.json"
+      "!.claude/settings.local.json",
+      "!node_modules",
+      "!dist",
+      "!test-results",
+      "!playwright-report",
+      "!CHANGELOG.md",
+      "!.wrangler",
+      "!.claude",
+      "!src/content"
     ]
   },
   "formatter": {
     "enabled": true,
-    "includes": ["**", "!**/*.md", "!**/*.mdx"],
     "useEditorconfig": true,
     "lineWidth": 100
   },
@@ -76,5 +83,21 @@
         }
       }
     }
-  ]
+  ],
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
+    }
+  }
 }
