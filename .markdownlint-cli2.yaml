@@ -4,7 +4,7 @@ config:
   # The README opens with a badge row, not a heading.
   MD041: false
 
-  # Below here: layout Prettier already decides. Prettier runs first and
+  # Below here: layout Biome already decides. Biome runs first and
   # markdownlint judges what it produced, so leaving these on would only give us
   # a hook that fails twice and fixes nothing.
   # List markers.
@@ -16,11 +16,11 @@ config:
   # Emphasis characters.
   MD049: false
   MD050: false
-  # Table pipe alignment — newer than the bundled prettier style above, so
-  # not one of its 23 rules. Prettier still owns this: it measures column
+  # Table pipe alignment — newer than the bundled biome style above, so
+  # not one of its 23 rules. Biome still owns this: it measures column
   # width by character count, and Arabic combining diacritics (tanwīn,
   # shadda) throw MD060's own width count off by one per mark, flagging a
-  # table Prettier itself considers correctly aligned (confirmed: `prettier
+  # table Biome itself considers correctly aligned (confirmed: `biome
   # --check` passes the same file MD060 fails, #147).
   MD060: false
 

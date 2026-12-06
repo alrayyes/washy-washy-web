@@ -93,8 +93,8 @@ bun run readme:shots # Capture the README's release screenshots into screenshots
 ```sh
 bun run lint         # biome check .
 bun run lint:fix     # biome check --write .
-bun run lint:md       # prettier --check + markdownlint-cli2
-bun run lint:yaml     # prettier --check
+bun run lint:md       # biome format + markdownlint-cli2
+bun run lint:yaml     # biome format
 bun run lint:prose    # vale, error-level only, needs Docker
 scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker (or ltex-cli-plus on PATH)
 ```
