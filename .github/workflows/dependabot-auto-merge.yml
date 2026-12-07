@@ -9,8 +9,8 @@ name: dependabot auto-merge
 
 on: pull_request_target
 
-permissions:
-  contents: read
+# Only the job below gets any.
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -20,9 +20,9 @@ jobs:
   auto-merge:
     # pull_request_target runs with write access against the base repository,
     # so it must never check out or execute the pull request's code. This job
-    # runs one gh command and nothing else. The actor check is what stops a
-    # branch named to look like Dependabot's from reaching it.
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    # only runs gh. The gate takes only a pull request Dependabot opened from a
+    # branch of this repository, never a fork's.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # The merge is armed as github-actions, not as a person, so GitHub doesn't
