@@ -1,5 +1,12 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.54.5](https://github.com/alrayyes/washy-washy-web/compare/v1.54.4...v1.54.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** bump @washy-washy/pdf from 2.6.6 to 2.6.7 ([#539](https://github.com/alrayyes/washy-washy-web/issues/539)) ([3232652](https://github.com/alrayyes/washy-washy-web/commit/323265229073b84a37a45a5f9db79737fadd84b5))
+
 ## [1.54.4](https://github.com/alrayyes/washy-washy-web/compare/v1.54.3...v1.54.4) (2026-12-05)
 
 
