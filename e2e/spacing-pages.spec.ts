@@ -14,7 +14,11 @@ for (const path of ["/config", "/changelog", "/privacy", "/disclaimer", "/nope-4
       await page.goto(path);
       await expectSpacing(page.locator("body"));
       // The other static pages get their scan in a journey of their own.
-      if (path === "/privacy" || path === "/disclaimer") await expectNoA11yViolations(page);
+      if (path === "/privacy" || path === "/disclaimer") {
+        await expectNoA11yViolations(page);
+        await page.emulateMedia({ colorScheme: "dark" });
+        await expectNoA11yViolations(page);
+      }
     });
   }
 }
