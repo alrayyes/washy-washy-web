@@ -88,6 +88,9 @@ pre-push:
       run: bun run typecheck
     - name: astro-check
       run: bun run check
+    - name: svelte-check
+      glob: "{*.svelte,*.ts,tsconfig.json,package.json}"
+      run: bun run check:svelte
     - name: test
       run: bun run test
     - name: vale

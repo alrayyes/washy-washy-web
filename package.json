@@ -7,6 +7,7 @@
   "scripts": {
     "build": "astro build",
     "check": "astro check",
+    "check:svelte": "svelte-check --fail-on-warnings --tsconfig ./tsconfig.json",
     "deploy": "wrangler deploy",
     "deploy:version": "wrangler versions upload",
     "dev": "astro dev",
@@ -76,6 +77,7 @@
     "playwright-core": "1.65.2",
     "sharp": "0.35.6",
     "sort-package-json": "4.1.0",
+    "svelte-check": "4.7.9",
     "typescript": "6.0.3",
     "wrangler": "4.171.0"
   }

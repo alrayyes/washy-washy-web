@@ -47,6 +47,7 @@ jobs:
       - run: bun run lint:yaml
       - run: bun run typecheck
       - run: bun run check
+      - run: bun run check:svelte
       - run: bun run build
       # Coverage instrumentation slows the suite down, which is why the
       # pre-push hook runs plain `bun run test` and only CI pays for this.
