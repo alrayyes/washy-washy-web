@@ -13,3 +13,4 @@ Kick off with whichever jive's cookin' with what you're tryin' to do:
 - **[The chart an' machine jive](/jive/docs/chart-and-machine/)** — every field on your chart, how the machine jive lays out your washer an' iron, an' how the mixin' rules figure what's cool to share a drum.
 - **[Workin' the web app](/jive/docs/web-app/)** — the sift-outs on the front page, what sticks around after you split, an' how dumpin' a config here jives with the bundled example.
 - **[Cookin' up a config with an AI rap tool](/jive/docs/ai-prompt/)** — paste a copy-an'-paste-ready rap an' snapshots o' your washer an' iron, an' get back a config file this cat can chew on.
+- **[WebMCP tools fo' agents](/jive/docs/webmcp/)** — the five tools this joint hooks up fo' a hip browser, so an agent can dig an' fix yo' chart an' machine its own self.
