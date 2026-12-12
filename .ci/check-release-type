@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-# Reads a commit message on stdin (only its first line matters) and takes the
+# Reads a commit message on stdin (the subject, plus any footer) and takes the
 # commit's changed paths as arguments. Fails a feat:, fix:, perf: or breaking
 # commit that touches no logic path, because release-please has no include filter here: the
 # commit type is the only thing that decides a release, so it has to be right.
@@ -11,13 +11,17 @@ set -eu
 # logic, so they are simply absent from the list below.
 
 IFS= read -r subject || true
+body=$(cat)
 
-# A "!" releases a major version whatever the type, so it counts too.
-header=${subject%%:*}
-case $header in
-feat | feat[!a-z]* | fix | fix[!a-z]* | perf | perf[!a-z]* | [a-z]*!) ;;
-*) exit 0 ;;
-esac
+# A "!" or a BREAKING CHANGE footer releases a major version whatever the type,
+# so both count too.
+if ! printf '%s\n' "$body" | grep -qE '^BREAKING[ -]CHANGE:'; then
+	header=${subject%%:*}
+	case $header in
+	feat | feat[!a-z]* | fix | fix[!a-z]* | perf | perf[!a-z]* | [a-z]*!) ;;
+	*) exit 0 ;;
+	esac
+fi
 
 [ "$#" -gt 0 ] || exit 0
 
@@ -28,6 +32,6 @@ for path in "$@"; do
 done
 
 type=${subject%%[!a-z]*}
-echo "error: '$type:' and breaking ('!') commits must touch logic code (src/, public/, astro.config.mjs, wrangler.jsonc, package.json, bun.lock)." >&2
-echo "       This one touches none. Use docs:, test:, ci:, build: or chore: instead." >&2
+echo "error: '$type:' commits, and breaking ones ('!' or a BREAKING CHANGE footer), must touch logic code (src/, public/, astro.config.mjs, wrangler.jsonc, package.json, bun.lock)." >&2
+echo "       This one touches none. Use docs:, test:, ci:, build: or chore:, without '!' or a BREAKING CHANGE footer." >&2
 exit 1

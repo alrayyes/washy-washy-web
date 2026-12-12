@@ -35,6 +35,18 @@ check "scoped fix on lefthook" fail "fix(hooks): order" lefthook.yml
 check "breaking docs on a doc" fail "docs!: rewrite" README.md
 check "breaking scoped chore on CI" fail "chore(ci)!: drop" .github/workflows/check.yml
 check "breaking refactor on source" pass "refactor!: api" src/lib/webmcp.ts
+check "breaking footer on docs" fail "docs: rewrite
+
+BREAKING CHANGE: gone" README.md
+check "hyphenated breaking footer" fail "ci: tidy
+
+BREAKING-CHANGE: gone" .github/workflows/check.yml
+check "breaking footer on source" pass "refactor: api
+
+BREAKING CHANGE: gone" src/lib/webmcp.ts
+check "footer only mentioned in prose" pass "docs: explain
+
+Write BREAKING CHANGE: in the footer." README.md
 check "fix on a script" fail "fix: shots" scripts/capture-readme-shots.ts
 check "fix on source" pass "fix: null check" src/lib/webmcp.ts
 check "feat on a static asset" pass "feat: icon" public/favicon.svg
