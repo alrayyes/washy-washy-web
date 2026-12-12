@@ -10,7 +10,7 @@ export const collections = {
   // [...slug].astro) — Starlight can't register "jive" as a locale at all
   // (Intl.DisplayNames throws on its en-x-jive BCP-47 tag, confirmed live),
   // so /jive/docs never gets a real Starlight-i18n route the way /ja/docs
-  // etc. do. Same four pages, same content, plain Markdown + frontmatter —
+  // etc. do. Same five pages, same content, plain Markdown + frontmatter —
   // just a much smaller schema than docsSchema() needs, since nothing here
   // touches Starlight's own sidebar/pagination/badge machinery.
   docsJive: defineCollection({

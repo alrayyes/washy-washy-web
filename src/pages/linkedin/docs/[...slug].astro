@@ -5,7 +5,7 @@
  * on its en-x-linkedin BCP-47 tag, confirmed live, same as jive — so
  * /linkedin/docs can never be a real Starlight-i18n route the way /ja/docs
  * etc. are. This is the workaround, a straight copy of jive's own
- * (src/pages/jive/docs/[...slug].astro): the same four pages, same content
+ * (src/pages/jive/docs/[...slug].astro): the same five pages, same content
  * shape, read from the docsLinkedin collection (src/content.config.ts) and
  * rendered through this app's own Layout.astro — same chrome as every other
  * linkedin page (banner, theme, SiteHeader/SiteFooter) — with a small
@@ -33,6 +33,7 @@ const NAV: NavEntry[] = [
   },
   { slug: "web-app", href: "/linkedin/docs/web-app/", navLabel: "Using the Platform" },
   { slug: "ai-prompt", href: "/linkedin/docs/ai-prompt/", navLabel: "AI-Assisted Onboarding" },
+  { slug: "webmcp", href: "/linkedin/docs/webmcp/", navLabel: "Empowering Agents" },
 ];
 
 export async function getStaticPaths() {
