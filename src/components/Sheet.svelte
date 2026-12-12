@@ -41,9 +41,6 @@ import {
   formatTemperature,
   ironSetting,
   loadGroups,
-  type Machine,
-  type ResolvedInstruction,
-  type Variant,
 } from "@washy-washy/core/browser";
 import { SvelteSet } from "svelte/reactivity";
 import type { TranslationParams, Ui } from "../i18n/ui";
