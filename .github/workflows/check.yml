@@ -45,6 +45,7 @@ jobs:
       - run: bun run lint:md
       - run: bun run lint:package-json
       - run: bun run lint:yaml
+      - run: sh .ci/test-check-release-type
       - run: bun run typecheck
       - run: bun run check
       - run: bun run build
@@ -270,6 +271,16 @@ jobs:
       # package, so bunx alone will not find it.
       - run: bun install --frozen-lockfile
       - run: bunx --bun commitlint --from "${{ github.event.pull_request.base.sha }}" --to HEAD --verbose
+      # feat:, fix: and perf: are what cut a release, so each must touch logic
+      # code (.ci/check-release-type). Merge commits are skipped.
+      - name: release type
+        run: |
+          for sha in $(git rev-list --no-merges \
+            "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+            git log -1 --format=%s "$sha" |
+              .ci/check-release-type $(git diff-tree --no-commit-ids --name-only -r "$sha") ||
+              { echo "commit $sha"; exit 1; }
+          done
 
   # Public repo, so this actually catches something Dependabot's own schedule
   # doesn't: a PR introducing a *new* dependency that's already known-bad,

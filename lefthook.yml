@@ -56,6 +56,11 @@ commit-msg:
     - name: commitlint
       run: bunx --bun commitlint --edit {1}
 
+    # feat:, fix: and perf: cut a release, so each has to touch logic code. CI
+    # runs the same script over every commit and over the pull request title.
+    - name: release-type
+      run: head -n1 {1} | .ci/check-release-type $(git diff --cached --name-only)
+
 # Nothing here writes. A hook that rewrote files under a push would leave the
 # pushed commit and the working tree disagreeing about what was reviewed. Every
 # linter runs in check mode over the whole tree rather than the staged set, so a
@@ -67,6 +72,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: release-type-test
+      run: sh .ci/test-check-release-type
+
     - name: hook-tool-test
       run: ./scripts/test-hook-tool.sh
 

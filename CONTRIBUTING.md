@@ -104,6 +104,10 @@ cognitive complexity over 15. The one `overrides` entry in `biome.json` that
 turns the complexity rule off lists the files that were over when it went on.
 Delete a file from it once it's fixed, and never add one.
 
+A `feat:`, `fix:` or `perf:` commit or pull request title cuts a release, so
+`.ci/check-release-type` rejects one that touches no shipped code (`src/`,
+`public/`, `astro.config.mjs`, `wrangler.jsonc`, `package.json` or `bun.lock`).
+
 [Lefthook](https://github.com/evilmartians/lefthook) runs the fast checks on
 `pre-commit` and `commit-msg`, and the full check/typecheck/lint set on
 `pre-push` — the same commands CI runs, so the two can't drift. That includes
