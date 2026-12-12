@@ -10,5 +10,6 @@ test("the Svelte check fails on warnings", () => {
 });
 
 test.each(["lefthook.yml", ".github/workflows/check.yml"])("%s runs the Svelte check", (path) => {
-  expect(read(path)).toContain("bun run check:svelte");
+  // A whole `run:` line, so a commented-out step doesn't count.
+  expect(read(path)).toMatch(/^\s*(- )?run: bun run check:svelte$/m);
 });
