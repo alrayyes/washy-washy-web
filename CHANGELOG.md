@@ -1,5 +1,12 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.55.1](https://github.com/alrayyes/washy-washy-web/compare/v1.55.0...v1.55.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump @mcp-b/webmcp-polyfill from 6.2.0 to 7.0.0 ([#547](https://github.com/alrayyes/washy-washy-web/issues/547)) ([dd7b4ef](https://github.com/alrayyes/washy-washy-web/commit/dd7b4efe565346d279dcf2d06fa0016357e59aea))
+
 ## [1.55.0](https://github.com/alrayyes/washy-washy-web/compare/v1.54.6...v1.55.0) (2026-12-12)
 
 
