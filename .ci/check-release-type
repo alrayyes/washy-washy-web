@@ -33,5 +33,5 @@ done
 
 type=${subject%%[!a-z]*}
 echo "error: '$type:' commits, and breaking ones ('!' or a BREAKING CHANGE footer), must touch logic code (src/, public/, astro.config.mjs, wrangler.jsonc, package.json, bun.lock)." >&2
-echo "       This one touches none. Use docs:, test:, ci:, build: or chore:, without "!" or a BREAKING CHANGE footer." >&2
+echo "       This one touches none. Use docs:, test:, ci:, build: or chore:, without '!' or a BREAKING CHANGE footer." >&2
 exit 1
