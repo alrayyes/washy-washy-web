@@ -1,0 +1,3 @@
+# The Semgrep image the check workflow runs. It lives here so Dependabot can
+# bump it.
+FROM semgrep/semgrep:1.175.1@sha256:51c9f53a4fce0d55e9abd08d7b96968654248a4b1122e77f20e0a49c0072446c

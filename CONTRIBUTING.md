@@ -14,7 +14,7 @@ bun install
 ```
 
 [gitleaks](https://github.com/gitleaks/gitleaks) runs from the image
-`.github/gitleaks/Dockerfile` pins, so Docker has to be running. It
+`docker/gitleaks/Dockerfile` pins, so Docker has to be running. It
 scans the staged changes on every commit and the whole history on every push,
 and CI scans the whole history again on every pull request.
 
@@ -96,7 +96,7 @@ bun run lint:fix     # biome check --write .
 bun run lint:md       # biome format + markdownlint-cli2
 bun run lint:yaml     # biome format
 bun run lint:prose    # vale, error-level only, needs Docker
-scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker (or ltex-cli-plus on PATH)
+scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker
 ```
 
 [Lefthook](https://github.com/evilmartians/lefthook) runs the fast checks on
@@ -116,7 +116,7 @@ skipping the hook.
 [container image](https://github.com/alrayyes/vale) that carries both style
 packages, so committing Markdown needs Docker too, and nothing downloads Vale or
 its styles. The pre-commit job reads only the staged Markdown.
-`.github/vale/Dockerfile` is the one place the image is pinned, and Dependabot
+`docker/vale/Dockerfile` is the one place the image is pinned, and Dependabot
 bumps it there.
 
 ```sh
