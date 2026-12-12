@@ -47,7 +47,10 @@ test("registers all five tools, discoverable by name and description", async ({ 
 
   const tools = await page.evaluate(async () => {
     const context = document.modelContext;
-    return context ? context.getTools() : [];
+    const found = context ? await context.getTools() : [];
+    // A tool's members are prototype getters from polyfill 7 on, and evaluate()
+    // only copies own properties back, so read them out here.
+    return found.map(({ name, description }) => ({ name, description }));
   });
 
   expect(tools.map((tool) => tool.name).sort()).toEqual([...TOOL_NAMES].sort());
