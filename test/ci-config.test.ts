@@ -36,6 +36,17 @@ test("every Dependabot entry groups its major updates", () => {
   }
 });
 
+// Dependabot puts a dependency in the first group that matches it, so an
+// untyped group takes its majors along with everything else.
+test("no Dependabot group swallows a major update by default", () => {
+  const untyped = dependabot().flatMap((entry) =>
+    Object.entries(entry.groups ?? {})
+      .filter(([, group]) => !group["update-types"])
+      .map(([name]) => name),
+  );
+  expect(untyped).toEqual([]);
+});
+
 // Dependabot reads Dockerfiles, not a workflow's `container:`, so an image
 // pinned in a workflow or a script is one nobody bumps (#561).
 test("CI images are pinned only in Dockerfiles Dependabot reads", () => {

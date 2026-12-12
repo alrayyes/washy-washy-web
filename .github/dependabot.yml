@@ -45,6 +45,7 @@ updates:
           - markdownlint-cli2
           - lefthook
           - sort-package-json
+        update-types: [minor, patch]
       # Bun moves playwright's own playwright-core but leaves the hoisted copy
       # (there for @axe-core/playwright's peer) behind, so the two are pinned
       # directly and move in one pull request.
@@ -52,6 +53,7 @@ updates:
         patterns:
           - "@playwright/test"
           - playwright-core
+        update-types: [minor, patch]
       # Majors get their own pull request here and below, so one never rides in
       # with the safe bumps (rules/release-bots.md).
       bun-major:
