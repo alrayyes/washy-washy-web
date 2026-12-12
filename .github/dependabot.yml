@@ -45,6 +45,13 @@ updates:
           - markdownlint-cli2
           - lefthook
           - sort-package-json
+      # Bun moves playwright's own playwright-core but leaves the hoisted copy
+      # (there for @axe-core/playwright's peer) behind, so the two are pinned
+      # directly and move in one pull request.
+      playwright:
+        patterns:
+          - "@playwright/test"
+          - playwright-core
 
   - package-ecosystem: github-actions
     directory: /

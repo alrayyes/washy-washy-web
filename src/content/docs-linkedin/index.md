@@ -27,5 +27,8 @@ Here's where to start, depending on what you're trying to unlock:
 - **[AI-assisted onboarding](/linkedin/docs/ai-prompt/)** — paste a
   copy-pasteable prompt and photos of your washer and iron, and get back a
   config file this platform can ingest.
+- **[WebMCP tooling for agents](/linkedin/docs/webmcp/)** — the five tools
+  this platform registers for a WebMCP-aware browser, so an agent can read,
+  validate and iterate on your roadmap directly.
 
 Not sure why nobody's talking about laundry this way. Agree? 👇

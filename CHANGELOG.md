@@ -1,5 +1,13 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.54.6](https://github.com/alrayyes/washy-washy-web/compare/v1.54.5...v1.54.6) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** bump astro from 7.4.13 to 7.4.14 ([#546](https://github.com/alrayyes/washy-washy-web/issues/546)) ([27dce3d](https://github.com/alrayyes/washy-washy-web/commit/27dce3d988a2098bcdb6938710dcaa380cd1d6a3))
+* **deps:** bump svelte from 5.59.2 to 5.60.2 ([#550](https://github.com/alrayyes/washy-washy-web/issues/550)) ([59b2268](https://github.com/alrayyes/washy-washy-web/commit/59b2268ab41b773616e4ac23f0e95147189e01cf))
+
 ## [1.54.5](https://github.com/alrayyes/washy-washy-web/compare/v1.54.4...v1.54.5) (2026-12-07)
 
 
