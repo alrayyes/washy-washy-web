@@ -36,13 +36,15 @@ function decide(files: string[], event = "pull_request", git?: string) {
 describe("which pull requests run the site checks", () => {
   test.each([
     [["README.md"]],
-    [["CONTRIBUTING.md", "CHANGELOG.md", "LICENSE"]],
+    [["CONTRIBUTING.md", "AGENTS.md", "LICENSE"]],
     [["docs/notes/one.md"]],
   ])("not one touching only %p", (files) => {
     expect(decide(files).output).toBe("site=false");
   });
 
   test.each([
+    // The /changelog page and the footer version are built from it.
+    [["CHANGELOG.md"]],
     [["src/content/docs/docs/index.md"]],
     [["README.md", "src/lib/webmcp.ts"]],
     [[".github/workflows/check.yml"]],
@@ -70,7 +72,9 @@ describe("the jobs that are skipped", () => {
 
   test("reports still passes, and assembles nothing without their results", () => {
     expect(jobs.reports?.needs).toContain("changes");
-    expect(jobs.reports?.if).toBe("${{ !cancelled() && !failure() }}");
+    // A timed-out job is `cancelled`, not `failure`.
+    expect(jobs.reports?.if).toContain("!contains(needs.*.result, 'failure')");
+    expect(jobs.reports?.if).toContain("!contains(needs.*.result, 'cancelled')");
     const assemble = jobs.reports?.steps.filter(
       (s) => s.uses?.includes("download-artifact") || s.run?.includes("assemble-reports"),
     );

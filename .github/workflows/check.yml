@@ -33,7 +33,8 @@ env:
 jobs:
   # Whether this run has anything for the jobs that build and probe the site.
   # A pull request of repo docs alone doesn't. Markdown under src/ is a page on
-  # the site, so it counts. Pushes to main and dispatched runs check everything.
+  # the site, so it counts, and so does CHANGELOG.md, which /changelog renders.
+  # Pushes to main and dispatched runs check everything.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -52,7 +53,9 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             # Captured first: in a pipe, a failed diff reads as "nothing changed".
             FILES=$(git diff --name-only --no-renames "$BASE...HEAD")
-            grep -qvE '^([^/]+\.md|docs/.*\.md|LICENSE)$' <<<"$FILES" || site=false
+            if ! grep -qx 'CHANGELOG.md' <<<"$FILES"; then
+              grep -qvE '^([^/]+\.md|docs/.*\.md|LICENSE)$' <<<"$FILES" || site=false
+            fi
           fi
           echo "site=$site" >> "$GITHUB_OUTPUT"
 
@@ -378,7 +381,9 @@ jobs:
   # `changes` skipped don't hold it up, and leave nothing to assemble.
   reports:
     needs: [changes, check, mutation, e2e, lighthouse, semgrep, ltex, vale]
-    if: ${{ !cancelled() && !failure() }}
+    if: >-
+      ${{ !cancelled() && !contains(needs.*.result, 'failure')
+      && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
