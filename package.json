@@ -16,7 +16,7 @@
     "lighthouse": "lhci autorun",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "lint:md": "biome format .",
+    "lint:md": "biome format . && markdownlint-cli2",
     "lint:package-json": "sort-package-json --check",
     "lint:prose": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**}' --minAlertLevel=error .",
     "lint:prose:advice": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**}' .",

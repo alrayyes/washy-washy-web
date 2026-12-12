@@ -1,0 +1,52 @@
+#!/usr/bin/env sh
+set -eu
+
+# Cases for .ci/check-release-type: whether a commit type is allowed to touch
+# a given list of paths. Run it directly, no framework.
+
+here=$(cd "$(dirname "$0")" && pwd)
+fail=0
+
+# check <name> <pass|fail> <subject> <paths...>
+check() {
+	name=$1
+	expected=$2
+	subject=$3
+	shift 3
+	if printf '%s\n' "$subject" | "$here/check-release-type" "$@" >/dev/null 2>&1; then
+		got=pass
+	else
+		got=fail
+	fi
+	if [ "$got" = "$expected" ]; then
+		echo "ok   $name"
+	else
+		echo "FAIL $name: expected $expected, got $got"
+		fail=1
+	fi
+}
+
+check "fix on a doc" fail "fix: typo" README.md
+check "feat on CI config" fail "feat: add job" .github/workflows/check.yml
+check "perf on a test" fail "perf: faster" test/i18n.test.ts
+check "fix on a browser test" fail "fix: flake" e2e/webmcp.spec.ts
+check "breaking feat on docs" fail "feat!: rewrite" CONTRIBUTING.md
+check "scoped fix on lefthook" fail "fix(hooks): order" lefthook.yml
+check "breaking docs on a doc" fail "docs!: rewrite" README.md
+check "breaking scoped chore on CI" fail "chore(ci)!: drop" .github/workflows/check.yml
+check "breaking refactor on source" pass "refactor!: api" src/lib/webmcp.ts
+check "fix on a script" fail "fix: shots" scripts/capture-readme-shots.ts
+check "fix on source" pass "fix: null check" src/lib/webmcp.ts
+check "feat on a static asset" pass "feat: icon" public/favicon.svg
+check "fix on the site config" pass "fix: sitemap" astro.config.mjs
+check "fix on the worker config" pass "fix: headers" wrangler.jsonc
+check "fix on the manifests" pass "fix(deps): bump astro" package.json bun.lock
+check "one logic path among docs" pass "feat: flag" README.md src/lib/webmcp.ts
+check "docs on a doc" pass "docs: typo" README.md
+check "ci on workflow" pass "ci: cache" .github/workflows/check.yml
+check "chore on source" pass "chore: tidy" src/lib/webmcp.ts
+check "test on a test file" pass "test: cover" test/i18n.test.ts
+check "merge commit" pass "Merge pull request #1 from y into main" README.md
+check "no paths" pass "fix: empty"
+
+exit $fail
