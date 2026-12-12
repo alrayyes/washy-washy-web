@@ -277,8 +277,10 @@ jobs:
         run: |
           for sha in $(git rev-list --no-merges \
             "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+            # Assigned on its own line so a failed git stops the step.
+            files=$(git diff-tree --no-commit-id --name-only -r "$sha")
             git log -1 --format=%s "$sha" |
-              .ci/check-release-type $(git diff-tree --no-commit-ids --name-only -r "$sha") ||
+              .ci/check-release-type $files ||
               { echo "commit $sha"; exit 1; }
           done
 

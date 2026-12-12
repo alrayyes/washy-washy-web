@@ -104,7 +104,7 @@ cognitive complexity over 15. The one `overrides` entry in `biome.json` that
 turns the complexity rule off lists the files that were over when it went on.
 Delete a file from it once it's fixed, and never add one.
 
-A `feat:`, `fix:` or `perf:` commit or pull request title cuts a release, so
+A `feat:`, `fix:`, `perf:` or `!` commit or pull request title cuts a release, so
 `.ci/check-release-type` rejects one that touches no shipped code (`src/`,
 `public/`, `astro.config.mjs`, `wrangler.jsonc`, `package.json` or `bun.lock`).
 

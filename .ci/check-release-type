@@ -2,8 +2,8 @@
 set -eu
 
 # Reads a commit message on stdin (only its first line matters) and takes the
-# commit's changed paths as arguments. Fails a feat:, fix: or perf: commit that
-# touches no logic path, because release-please has no include filter here: the
+# commit's changed paths as arguments. Fails a feat:, fix:, perf: or breaking
+# commit that touches no logic path, because release-please has no include filter here: the
 # commit type is the only thing that decides a release, so it has to be right.
 #
 # Logic code is whatever ships to a user: the site, its dependency manifests and
@@ -12,8 +12,10 @@ set -eu
 
 IFS= read -r subject || true
 
-case $subject in
-feat | feat[!a-z]* | fix | fix[!a-z]* | perf | perf[!a-z]*) ;;
+# A "!" releases a major version whatever the type, so it counts too.
+header=${subject%%:*}
+case $header in
+feat | feat[!a-z]* | fix | fix[!a-z]* | perf | perf[!a-z]* | [a-z]*!) ;;
 *) exit 0 ;;
 esac
 
@@ -26,6 +28,6 @@ for path in "$@"; do
 done
 
 type=${subject%%[!a-z]*}
-echo "error: '$type:' commits must touch logic code (src/, public/, astro.config.mjs, wrangler.jsonc, package.json, bun.lock)." >&2
+echo "error: '$type:' and breaking ('!') commits must touch logic code (src/, public/, astro.config.mjs, wrangler.jsonc, package.json, bun.lock)." >&2
 echo "       This one touches none. Use docs:, test:, ci:, build: or chore: instead." >&2
 exit 1

@@ -32,6 +32,9 @@ check "perf on a test" fail "perf: faster" test/i18n.test.ts
 check "fix on a browser test" fail "fix: flake" e2e/webmcp.spec.ts
 check "breaking feat on docs" fail "feat!: rewrite" CONTRIBUTING.md
 check "scoped fix on lefthook" fail "fix(hooks): order" lefthook.yml
+check "breaking docs on a doc" fail "docs!: rewrite" README.md
+check "breaking scoped chore on CI" fail "chore(ci)!: drop" .github/workflows/check.yml
+check "breaking refactor on source" pass "refactor!: api" src/lib/webmcp.ts
 check "fix on a script" fail "fix: shots" scripts/capture-readme-shots.ts
 check "fix on source" pass "fix: null check" src/lib/webmcp.ts
 check "feat on a static asset" pass "feat: icon" public/favicon.svg
