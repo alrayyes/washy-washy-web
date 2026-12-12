@@ -143,6 +143,12 @@ test("jive's own docs render the site's chrome, a sidebar, Prev/Next, and pass a
     page.getByRole("navigation", { name: "Jive docs pagination" }).getByRole("link"),
   ).toHaveText(["Back up, JackDe Lowdown", "Keep on jivin'Rappin' the Web Jive"]);
 
+  await expect(
+    page.getByRole("navigation", { name: "Jive docs", exact: true }).getByRole("link", {
+      name: "WebMCP Tools fo' Agents",
+    }),
+  ).toHaveAttribute("href", "/jive/docs/webmcp/");
+  expect((await page.request.get("/jive/docs/webmcp/")).status()).toBe(200);
   await expectNoA11yViolations(page);
 });
 
@@ -171,6 +177,12 @@ test("linkedin's own docs render the site's chrome, a sidebar, Prev/Next, and pa
     page.getByRole("navigation", { name: "LinkedIn docs pagination" }).getByRole("link"),
   ).toHaveText(["RewindThe Big Picture", "Keep scrolling 👇Using the Platform"]);
 
+  await expect(
+    page.getByRole("navigation", { name: "LinkedIn docs", exact: true }).getByRole("link", {
+      name: "Empowering Agents",
+    }),
+  ).toHaveAttribute("href", "/linkedin/docs/webmcp/");
+  expect((await page.request.get("/linkedin/docs/webmcp/")).status()).toBe(200);
   await expectNoA11yViolations(page);
 });
 
