@@ -48,7 +48,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@washy-washy/core": "2.0.1",
     "@washy-washy/pdf": "2.6.7",
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "svelte": "5.59.2",
     "tailwindcss": "4.3.5"
   },
