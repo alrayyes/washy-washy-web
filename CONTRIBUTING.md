@@ -143,6 +143,11 @@ checks green before it can merge.
 `lighthouse` and `vale` (the advisory prose run) also run on every PR but
 aren't required.
 
+A PR that touches only repo docs (top-level Markdown, `docs/` and `LICENSE`)
+skips `e2e`, `lighthouse` and `semgrep`, which GitHub counts as passed.
+Markdown under `src/` is a page on the site, so it runs them. Every push to
+`main` runs everything.
+
 `.github/workflows/audit.yml` audits dependencies. On a PR that touches
 `package.json` or `bun.lock` it fails only on advisories the PR adds over
 `main`, so a newly published advisory can't turn an unrelated PR red. On
