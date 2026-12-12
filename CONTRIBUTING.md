@@ -80,6 +80,7 @@ and never reaches a server.
 ```sh
 bun run build       # astro build, static output to dist/
 bun run check        # astro check, type-checks .astro files
+bun run check:svelte # svelte-check, type and compiler warnings in .svelte files
 bun run typecheck    # tsc --noEmit, everything else
 bun run test          # bun:test, unit tests under test/
 bun run test:e2e     # Playwright, against a real astro build
@@ -98,6 +99,15 @@ bun run lint:yaml     # biome format
 bun run lint:prose    # vale, error-level only, needs Docker
 scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker
 ```
+
+Biome also rejects skipped tests, exports from test files and functions with a
+cognitive complexity over 15. The one `overrides` entry in `biome.json` that
+turns the complexity rule off lists the files that were over when it went on.
+Delete a file from it once it's fixed, and never add one.
+
+A `feat:`, `fix:`, `perf:` or `!` commit or pull request title cuts a release, so
+`.ci/check-release-type` rejects one that touches no shipped code (`src/`,
+`public/`, `astro.config.mjs`, `wrangler.jsonc`, `package.json` or `bun.lock`).
 
 [Lefthook](https://github.com/evilmartians/lefthook) runs the fast checks on
 `pre-commit` and `commit-msg`, and the full check/typecheck/lint set on
@@ -140,8 +150,12 @@ checks green before it can merge.
 - `pr-title`, from `.github/workflows/pr-title.yml`
 - `secrets`, from `.github/workflows/gitleaks.yml`
 
-`lighthouse` and `vale` (the advisory prose run) also run on every PR but
-aren't required.
+`lighthouse` and `vale` (the advisory prose run) aren't required.
+
+A PR that touches only repo docs (top-level Markdown, Markdown under `docs/`
+and `LICENSE`) skips `e2e`, `lighthouse` and `semgrep`, which GitHub counts as
+passed. `CHANGELOG.md` and Markdown under `src/` are pages on the site, so they
+run them. Every push to `main` runs everything.
 
 `.github/workflows/audit.yml` audits dependencies. On a PR that touches
 `package.json` or `bun.lock` it fails only on advisories the PR adds over

@@ -46,7 +46,7 @@ import {
   RowError,
   rowsFromInstructions,
 } from "@washy-washy/core/browser";
-import { onMount, tick } from "svelte";
+import { onMount, tick, untrack } from "svelte";
 import { type Locale, relativeLocaleUrl } from "../i18n/locales";
 import { translator } from "../i18n/ui";
 import { CONFIG_CARD_BATCH } from "../lib/configCards";
@@ -102,7 +102,7 @@ function splitPipe(value: string): string[] {
 }
 
 let customConfig = $state<Config | null>(null);
-let draftRows = $state<Row[]>(rowsFromInstructions(bundledItems));
+let draftRows = $state<Row[]>(untrack(() => rowsFromInstructions(bundledItems)));
 let saveError = $state<string | null>(null);
 let uploadError = $state<string | null>(null);
 let sortField = $state<(typeof COLUMNS)[number] | "">("");

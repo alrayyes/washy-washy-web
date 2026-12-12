@@ -1,12 +1,13 @@
 {
   "name": "washy-washy-web",
-  "version": "1.54.5",
+  "version": "1.55.0",
   "private": true,
   "license": "GPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "build": "astro build",
     "check": "astro check",
+    "check:svelte": "svelte-check --fail-on-warnings --tsconfig ./tsconfig.json",
     "deploy": "wrangler deploy",
     "deploy:version": "wrangler versions upload",
     "dev": "astro dev",
@@ -15,7 +16,7 @@
     "lighthouse": "lhci autorun",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "lint:md": "biome format .",
+    "lint:md": "biome format . && markdownlint-cli2",
     "lint:package-json": "sort-package-json --check",
     "lint:prose": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**}' --minAlertLevel=error .",
     "lint:prose:advice": "./scripts/vale.sh --glob='!{styles/**,CHANGELOG.md,.claude/**}' .",
@@ -44,7 +45,7 @@
     "@astrojs/svelte": "9.1.6",
     "@fontsource-variable/inter": "5.3.0",
     "@fontsource-variable/space-grotesk": "5.3.0",
-    "@mcp-b/webmcp-polyfill": "6.2.0",
+    "@mcp-b/webmcp-polyfill": "7.0.0",
     "@tailwindcss/vite": "4.3.5",
     "@washy-washy/core": "2.0.1",
     "@washy-washy/pdf": "2.6.7",
@@ -76,6 +77,7 @@
     "playwright-core": "1.65.2",
     "sharp": "0.35.6",
     "sort-package-json": "4.1.0",
+    "svelte-check": "4.7.9",
     "typescript": "6.0.3",
     "wrangler": "4.171.0"
   }

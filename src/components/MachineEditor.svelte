@@ -24,7 +24,7 @@ import {
   rowsFromInstructions,
   type Washer,
 } from "@washy-washy/core/browser";
-import { onMount } from "svelte";
+import { onMount, untrack } from "svelte";
 import { type Locale, relativeLocaleUrl } from "../i18n/locales";
 import { translator } from "../i18n/ui";
 import { readCustomConfig, writeCustomConfig } from "../lib/customConfig";
@@ -51,8 +51,8 @@ const { items: bundledItems, machine: bundledMachine, locale }: Props = $props()
 const t = $derived(translator(locale));
 
 let customConfig = $state<Config | null>(null);
-let draftWasher = $state<Washer>(bundledMachine.washer);
-let draftIron = $state<Iron>(bundledMachine.iron);
+let draftWasher = $state<Washer>(untrack(() => bundledMachine.washer));
+let draftIron = $state<Iron>(untrack(() => bundledMachine.iron));
 let saveError = $state<string | null>(null);
 let uploadError = $state<string | null>(null);
 let hydrated = $state(false);

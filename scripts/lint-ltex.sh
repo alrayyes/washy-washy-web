@@ -17,7 +17,7 @@
 # The files are named rather than passing `.`: LTeX traverses recursively and
 # reads plain text as prose, so a bare dot lints the committed Vale vocabulary
 # as though it were a document. The two directories hold nothing but prose, so
-# naming them is safe. dev-docs/*.md skips dev-docs/design, which is images.
+# naming them is safe.
 set -eu
 
 cd "$(dirname "$0")/.."

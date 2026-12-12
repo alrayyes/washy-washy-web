@@ -24,7 +24,7 @@ import {
   resolve,
   variants,
 } from "@washy-washy/core/browser";
-import { onMount } from "svelte";
+import { onMount, untrack } from "svelte";
 import { type Locale, relativeLocaleUrl } from "../i18n/locales";
 import { translator } from "../i18n/ui";
 import { CONFIG_HASH_PREFIX, decodeConfigHash, encodeConfigHash } from "../lib/configShare";
@@ -109,7 +109,7 @@ let configHashError = $state<string | null>(null);
 // nothing here ever re-renders this component with a *different* machine
 // prop — same reasoning `TranslationProvider.tsx`'s own now-removed
 // `[locale]` dependency comment already made for `locale` (#243).
-let activeMachine = $state<Machine>(bundledMachine);
+let activeMachine = $state<Machine>(untrack(() => bundledMachine));
 let customItems = $state<ResolvedInstruction[] | null>(null);
 // Read by the E2E suite (`[data-hydrated="true"]`), which otherwise has no
 // way to tell that Svelte has attached its listeners: a `selectOption` or

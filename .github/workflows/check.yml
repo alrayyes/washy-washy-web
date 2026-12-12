@@ -31,6 +31,34 @@ env:
   LEFTHOOK: "0"
 
 jobs:
+  # Whether this run has anything for the jobs that build and probe the site.
+  # A pull request of repo docs alone doesn't. Markdown under src/ is a page on
+  # the site, so it counts, and so does CHANGELOG.md, which /changelog renders.
+  # Pushes to main and dispatched runs check everything.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      site: ${{ steps.diff.outputs.site }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          site=true
+          if [ "$EVENT" = pull_request ]; then
+            # Captured first: in a pipe, a failed diff reads as "nothing changed".
+            FILES=$(git diff --name-only --no-renames "$BASE...HEAD")
+            if ! grep -qx 'CHANGELOG.md' <<<"$FILES"; then
+              grep -qvE '^([^/]+\.md|docs/.*\.md|LICENSE)$' <<<"$FILES" || site=false
+            fi
+          fi
+          echo "site=$site" >> "$GITHUB_OUTPUT"
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -45,8 +73,10 @@ jobs:
       - run: bun run lint:md
       - run: bun run lint:package-json
       - run: bun run lint:yaml
+      - run: sh .ci/test-check-release-type
       - run: bun run typecheck
       - run: bun run check
+      - run: bun run check:svelte
       # The build uploads the bundle analysis itself. A Dependabot run gets no
       # secret, and an empty token only logs.
       - run: bun run build
@@ -174,6 +204,8 @@ jobs:
   # exit immediately once started, which reads as a crash to Playwright's
   # own server-management. See playwright.config.ts.
   e2e:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.site != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -220,6 +252,8 @@ jobs:
   # gate. ubuntu-latest ships Chrome already, so there's nothing extra to
   # install.
   lighthouse:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.site != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -274,6 +308,18 @@ jobs:
       # package, so bunx alone will not find it.
       - run: bun install --frozen-lockfile
       - run: bunx --bun commitlint --from "${{ github.event.pull_request.base.sha }}" --to HEAD --verbose
+      # feat:, fix: and perf: are what cut a release, so each must touch logic
+      # code (.ci/check-release-type). Merge commits are skipped.
+      - name: release type
+        run: |
+          for sha in $(git rev-list --no-merges \
+            "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
+            # Assigned on its own line so a failed git stops the step.
+            files=$(git diff-tree --no-commit-id --name-only -r "$sha")
+            git log -1 --format=%s "$sha" |
+              .ci/check-release-type $files ||
+              { echo "commit $sha"; exit 1; }
+          done
 
   # Public repo, so this actually catches something Dependabot's own schedule
   # doesn't: a PR introducing a *new* dependency that's already known-bad,
@@ -291,6 +337,8 @@ jobs:
   # Semgrep Registry ruleset, no paid tier or account needed. Same shape as
   # alrayyes/movie-planner-web's ci.yml.
   semgrep:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.site != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -346,9 +394,13 @@ jobs:
   # gate the branch protection requires, so the reports always describe a
   # commit that passed them. The PR-only jobs (commits, dependency-review) are
   # left out: a skipped need would skip this too. Because release waits for
-  # this workflow, a failed Pages deploy holds the next release back.
+  # this workflow, a failed Pages deploy holds the next release back. Jobs that
+  # `changes` skipped don't hold it up, and leave nothing to assemble.
   reports:
-    needs: [check, mutation, e2e, lighthouse, semgrep, ltex, vale]
+    needs: [changes, check, mutation, e2e, lighthouse, semgrep, ltex, vale]
+    if: >-
+      ${{ !cancelled() && !contains(needs.*.result, 'failure')
+      && !contains(needs.*.result, 'cancelled') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -357,9 +409,11 @@ jobs:
         with:
           bun-version: 1.4.5
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.changes.outputs.site != 'false'
         with:
           path: reports-in
       - name: Assemble the reports
+        if: needs.changes.outputs.site != 'false'
         env:
           COMMIT: ${{ github.sha }}
         run: |
