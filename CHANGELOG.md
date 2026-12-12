@@ -1,5 +1,12 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.55.0](https://github.com/alrayyes/washy-washy-web/compare/v1.54.6...v1.55.0) (2026-12-12)
+
+
+### Features
+
+* add the missing WebMCP docs pages and scan the legal pages ([#569](https://github.com/alrayyes/washy-washy-web/issues/569)) ([40358cf](https://github.com/alrayyes/washy-washy-web/commit/40358cf0746a910af464efb75516c1b2d5b7deef))
+
 ## [1.54.6](https://github.com/alrayyes/washy-washy-web/compare/v1.54.5...v1.54.6) (2026-12-12)
 
 
