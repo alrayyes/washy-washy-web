@@ -99,6 +99,11 @@ bun run lint:prose    # vale, error-level only, needs Docker
 scripts/lint-ltex.sh  # LTeX grammar and spelling, needs Docker (or ltex-cli-plus on PATH)
 ```
 
+Biome also rejects skipped tests, exports from test files and functions with a
+cognitive complexity over 15. The one `overrides` entry in `biome.json` that
+turns the complexity rule off lists the files that were over when it went on.
+Delete a file from it once it's fixed, and never add one.
+
 [Lefthook](https://github.com/evilmartians/lefthook) runs the fast checks on
 `pre-commit` and `commit-msg`, and the full check/typecheck/lint set on
 `pre-push` — the same commands CI runs, so the two can't drift. That includes

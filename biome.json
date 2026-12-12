@@ -32,7 +32,17 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": {
+            "maxAllowedComplexity": 15
+          }
+        }
+      },
       "suspicious": {
+        "noSkippedTests": "error",
+        "noExportsInTest": "error",
         "useBaseline": {
           "level": "warn",
           "options": {
@@ -62,6 +72,21 @@
     }
   },
   "overrides": [
+    {
+      "includes": [
+        "e2e/spacing.ts",
+        "scripts/normalise-lcov.ts",
+        "test/iron-dial-render.test.ts",
+        "test/program-dial-render.test.ts"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["**/*.astro", "**/*.svelte"],
       "linter": {
