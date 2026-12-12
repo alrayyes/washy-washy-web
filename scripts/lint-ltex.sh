@@ -2,9 +2,8 @@
 # The one place LTeX is invoked, so the pre-push hook and the CI job cannot
 # disagree about what it checks.
 #
-# In CI the job container is the ltex-cli-plus image, so the binary is already
-# on PATH. Anywhere else the same image runs through Docker, which beats every
-# machine keeping its own copy of a ~300 MB JDK-bundling tarball current.
+# Both run the image docker/ltex/Dockerfile pins, so no machine keeps its own
+# copy of a ~300 MB JDK-bundling tarball current.
 #
 # The container runs as the image's own user (root here), not the caller's: the
 # image keeps its install under a 0700 /opt owned by uid 1001, so any other
@@ -21,21 +20,10 @@
 # naming them is safe.
 set -eu
 
-# renovate: datasource=docker depName=ghcr.io/alrayyes/ltex-cli-plus
-IMAGE="ghcr.io/alrayyes/ltex-cli-plus:18.7.0@sha256:bf8c54087ad5418da57d9ef5a9604b4dd70aa0737fa0d732b2a2d5cd81e64c18"
-
 cd "$(dirname "$0")/.."
 
 set -- --client-configuration=.ltex.json README.md CONTRIBUTING.md SECURITY.md \
   src/content/docs/docs dev-docs/*.md
 
-if command -v ltex-cli-plus >/dev/null 2>&1; then
-  exec ltex-cli-plus "$@"
-fi
-
-if command -v docker >/dev/null 2>&1; then
-  exec docker run --rm -v "$PWD":/work:ro -w /work "$IMAGE" "$@"
-fi
-
-echo "lint-ltex: need ltex-cli-plus on PATH or Docker to run its image" >&2
-exit 2
+image=$(sed -n 's/^FROM //p' docker/ltex/Dockerfile)
+exec docker run --rm -v "$PWD":/work:ro -w /work "$image" "$@"

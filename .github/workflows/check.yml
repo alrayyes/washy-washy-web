@@ -77,7 +77,11 @@ jobs:
       - run: bun run typecheck
       - run: bun run check
       - run: bun run check:svelte
+      # The build uploads the bundle analysis itself. A Dependabot run gets no
+      # secret, and an empty token only logs.
       - run: bun run build
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       # Coverage instrumentation slows the suite down, which is why the
       # pre-push hook runs plain `bun run test` and only CI pays for this.
       # --reporter=junit alongside the coverage flags, not instead of them:
@@ -337,11 +341,19 @@ jobs:
     if: ${{ !cancelled() && needs.changes.outputs.site != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    container:
-      image: semgrep/semgrep@sha256:51c9f53a4fce0d55e9abd08d7b96968654248a4b1122e77f20e0a49c0072446c # 1.175.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: semgrep scan --config auto --error
+      # The version lives in docker/semgrep/Dockerfile, where Dependabot bumps it.
+      - name: Build the pinned Semgrep image
+        run: docker build --tag semgrep docker/semgrep
+      # The container is root and the checkout is the runner's, so git needs
+      # the directory marked safe before Semgrep can list the files.
+      - name: Scan
+        run: >-
+          docker run --rm -v "$PWD:/src:ro" -w /src
+          -e GIT_CONFIG_COUNT=1
+          -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src
+          semgrep semgrep scan --config auto --error
 
   # Prose gets its own two jobs rather than a line in the one above, so that
   # when the run goes red the job name says which tier failed: a grammar error
@@ -352,16 +364,7 @@ jobs:
   ltex:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # ghcr.io/alrayyes/ltex-cli-plus is built once by that repo, not fetched
-    # fresh here: `ltex-cli-plus` is already on PATH, its own bundled Java
-    # runtime already wired up, so this job's setup is just what
-    # actions/checkout itself needs.
-    container:
-      image: ghcr.io/alrayyes/ltex-cli-plus@sha256:bf8c54087ad5418da57d9ef5a9604b4dd70aa0737fa0d732b2a2d5cd81e64c18 # 18.7.0
     steps:
-      - run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git nodejs
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # The pre-push hook calls the same script, which holds the file list and
       # the exit-code note (3 on findings, so any non-zero fails).
