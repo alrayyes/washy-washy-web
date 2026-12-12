@@ -47,7 +47,11 @@ jobs:
       - run: bun run lint:yaml
       - run: bun run typecheck
       - run: bun run check
+      # The build uploads the bundle analysis itself. A Dependabot run gets no
+      # secret, and an empty token only logs.
       - run: bun run build
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       # Coverage instrumentation slows the suite down, which is why the
       # pre-push hook runs plain `bun run test` and only CI pays for this.
       # --reporter=junit alongside the coverage flags, not instead of them:
