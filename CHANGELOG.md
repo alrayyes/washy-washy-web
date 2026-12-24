@@ -1,5 +1,16 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.55.2](https://github.com/alrayyes/washy-washy-web/compare/v1.55.1...v1.55.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** bump @astrojs/starlight from 0.43.2 to 0.43.3 ([#585](https://github.com/alrayyes/washy-washy-web/issues/585)) ([029aaf7](https://github.com/alrayyes/washy-washy-web/commit/029aaf7b29eb279a822da75f1181222ea221b1f5))
+* **deps:** bump @astrojs/svelte from 9.1.6 to 9.1.7 ([#588](https://github.com/alrayyes/washy-washy-web/issues/588)) ([22da85a](https://github.com/alrayyes/washy-washy-web/commit/22da85a26a569f3675c6e5ed853fc1397d3ca733))
+* **deps:** bump @fontsource-variable/inter from 5.3.0 to 5.3.1 ([#587](https://github.com/alrayyes/washy-washy-web/issues/587)) ([afa6b55](https://github.com/alrayyes/washy-washy-web/commit/afa6b55b8363a8f076f8f8d1bb9a547b6520db35))
+* **deps:** bump @fontsource-variable/space-grotesk from 5.3.0 to 5.3.1 ([#586](https://github.com/alrayyes/washy-washy-web/issues/586)) ([406f15b](https://github.com/alrayyes/washy-washy-web/commit/406f15b3aad4b0993752d08985ff4639b567ddd8))
+* **deps:** bump astro from 7.4.14 to 7.5.1 ([#589](https://github.com/alrayyes/washy-washy-web/issues/589)) ([04a32b9](https://github.com/alrayyes/washy-washy-web/commit/04a32b99821da310a80595ece02e236992fc5a55))
+
 ## [1.55.1](https://github.com/alrayyes/washy-washy-web/compare/v1.55.0...v1.55.1) (2026-12-12)
 
 
