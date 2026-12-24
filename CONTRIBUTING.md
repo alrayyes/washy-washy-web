@@ -134,6 +134,18 @@ bumps it there.
 bun run prepare       # lefthook install, run automatically after bun install
 ```
 
+## Dead code
+
+[Knip](https://knip.dev) runs twice. `bun run knip` fails on an unused file,
+export or dependency, in the pre-push hook and in CI. `bun run knip:production`
+leaves the tests out, so it also lists code that only a test reaches. It runs
+in CI only and never fails on a finding. Read a finding before you delete
+anything: an export a test imports may still be used inside its own file.
+
+The findings that were there when the check arrived are listed in
+`.knip-suppressions.production.json`. Don't add to it. In `knip.jsonc`, a
+trailing `!` marks what counts as production.
+
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org/), linted by

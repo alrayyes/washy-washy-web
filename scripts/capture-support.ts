@@ -6,10 +6,10 @@
  */
 import type { Page } from "@playwright/test";
 
-export const PORT = 4321;
+const PORT = 4321;
 export const BASE_URL = `http://localhost:${PORT}`;
 
-export async function waitForServer(url: string, timeoutMs = 15_000) {
+async function waitForServer(url: string, timeoutMs = 15_000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     try {

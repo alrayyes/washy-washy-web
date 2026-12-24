@@ -1,7 +1,7 @@
 import { expect, type Locator } from "@playwright/test";
 
 /** Text closer than this to the edge of its own background or border reads as cramped. */
-export const MIN_INSET = 4;
+const MIN_INSET = 4;
 
 export interface SpacingOptions {
   /**

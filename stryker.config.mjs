@@ -79,6 +79,9 @@ export default {
   // confirmed live.
   bun: {
     testFiles: ["test"],
+    // The whole suite runs once before any mutant and has outgrown the
+    // runner's 10s default, which fails the job with no summary.
+    timeout: 60000,
     bunArgs: ["--conditions=browser"],
   },
   // Default concurrency (nproc, 16 here) spawns that many concurrent `bun

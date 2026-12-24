@@ -72,6 +72,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: knip
+      run: bun run knip
+
     - name: release-type-test
       run: sh .ci/test-check-release-type
 

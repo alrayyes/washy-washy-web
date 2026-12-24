@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suppressions": {
+    "package.json": {
+      "dependencies": {
+        "@astrojs/svelte": {},
+        "@tailwindcss/vite": {}
+      }
+    },
+    "src/i18n/ui.ts": {
+      "exports": {
+        "dictionaries": {}
+      }
+    },
+    "src/lib/configShare.ts": {
+      "exports": {
+        "fromBase64Url": {},
+        "toBase64Url": {}
+      }
+    }
+  }
+}

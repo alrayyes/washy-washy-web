@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": [
+    // Read by Lighthouse CI.
+    "lighthouserc.cjs!",
+    // Run by CI, package.json and Playwright.
+    "scripts/{assemble-reports,capture-docs-media,capture-readme-shots,latest-flag,normalise-lcov,released-refs,serve-dist}.ts!"
+  ],
+  "project": [
+    "**/*.{astro,svelte,js,jsx,mjs,cjs,ts,tsx,mts,cts,css,mdx}!",
+    "!e2e/**!",
+    "!test/**!"
+  ],
+  // Stryker imports estree-walker to parse .svelte files, and happy-dom is the
+  // registrator's peer. Its testRunner "bun" reads as Stryker's own runner;
+  // @hughescr's is installed.
+  "ignoreDependencies": ["estree-walker", "happy-dom", "@stryker-mutator/bun-runner"],
+  // DOCS_LOCALES is LOCALES on purpose: the comment there says why.
+  "ignoreIssues": { "src/i18n/locales.ts": ["duplicates"] }
+}

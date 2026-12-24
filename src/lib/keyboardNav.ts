@@ -22,7 +22,7 @@ export function isTypingTarget(target: TargetLike | null | undefined): boolean {
 }
 
 /** How long a second `g` press still counts as completing `gg`, not starting a fresh pair. */
-export const DOUBLE_G_THRESHOLD_MS = 500;
+const DOUBLE_G_THRESHOLD_MS = 500;
 
 /**
  * `gg` is two separate keydown events, not one — this is what tells the
