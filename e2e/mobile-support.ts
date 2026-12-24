@@ -13,7 +13,7 @@ export async function gotoHome(page: Page) {
 }
 
 /** WCAG 2.5.5 / the issue's criterion 3: every control is at least this big in both directions. */
-export const MIN_TARGET = 44;
+const MIN_TARGET = 44;
 
 const CONTROLS = "a, button, select, input:not([type=file]), summary";
 

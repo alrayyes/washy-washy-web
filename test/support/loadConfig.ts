@@ -4,7 +4,7 @@ import { type Config, configFromJson } from "@washy-washy/core";
  * The default config location, relative to the repo root — mirroring the
  * same `data/washy-washy.json[.dist]` convention `washy-washy-cli` uses.
  */
-export const DEFAULT_CONFIG = "data/washy-washy.json";
+const DEFAULT_CONFIG = "data/washy-washy.json";
 export const DIST_CONFIG = `${DEFAULT_CONFIG}.dist`;
 
 /**

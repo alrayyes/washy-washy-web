@@ -3,7 +3,6 @@ import {
   absoluteLocaleUrl,
   DEFAULT_LOCALE,
   docsHref,
-  isLocale,
   LOCALE_META,
   LOCALES,
   type Locale,
@@ -161,18 +160,5 @@ describe("matchDocsSlug", () => {
     // "foo" isn't one of the recognised locale prefixes, so this must not
     // be treated as a docs page just because "/docs" appears as a suffix.
     expect(matchDocsSlug("/foo/docs")).toBeNull();
-  });
-});
-
-describe("isLocale", () => {
-  test("accepts every configured locale", () => {
-    for (const locale of ["en", "ja", "de", "es", "fr", "jive", "linkedin"]) {
-      expect(isLocale(locale)).toBe(true);
-    }
-  });
-
-  test("rejects anything else", () => {
-    expect(isLocale("xx")).toBe(false);
-    expect(isLocale("")).toBe(false);
   });
 });

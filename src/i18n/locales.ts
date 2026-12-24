@@ -50,10 +50,6 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
   linkedin: { label: "LinkedIn", htmlLang: "en-x-linkedin", dir: "ltr" },
 };
 
-export function isLocale(value: string): value is Locale {
-  return (LOCALES as readonly string[]).includes(value);
-}
-
 const NON_DEFAULT_PREFIX = new RegExp(`^/(${NON_DEFAULT_LOCALES.join("|")})(?:/|$)`);
 
 /** The self-contained counterpart to `Astro.currentLocale` (unavailable — see astro.config.mjs). */
@@ -68,7 +64,7 @@ export function localeFromPath(pathname: string): Locale {
  * all through the same mechanism (see DOCS_LOCALES). Anywhere else, the
  * language switcher falls back to a locale's home page.
  */
-export const TRANSLATED_PAGES = ["home", "disclaimer", "privacy", "config", "machine"] as const;
+const TRANSLATED_PAGES = ["home", "disclaimer", "privacy", "config", "machine"] as const;
 
 export type TranslatedPage = (typeof TRANSLATED_PAGES)[number];
 
