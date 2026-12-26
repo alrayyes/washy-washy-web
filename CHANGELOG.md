@@ -1,5 +1,13 @@
 <!-- release-please adds each release above the previous one. Keep this line: without text above the first heading, the new entry lands below it. -->
 
+## [1.55.3](https://github.com/alrayyes/washy-washy-web/compare/v1.55.2...v1.55.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump @fontsource-variable/inter from 5.3.1 to 5.3.2 ([#609](https://github.com/alrayyes/washy-washy-web/issues/609)) ([154d852](https://github.com/alrayyes/washy-washy-web/commit/154d852a1a3601813c146affcc26e893b8ba70ca))
+* **deps:** bump @washy-washy/pdf from 2.6.7 to 2.6.8 ([#606](https://github.com/alrayyes/washy-washy-web/issues/606)) ([f2024e9](https://github.com/alrayyes/washy-washy-web/commit/f2024e93eff24a59c2e1d58c1b3e5394d7850595))
+
 ## [1.55.2](https://github.com/alrayyes/washy-washy-web/compare/v1.55.1...v1.55.2) (2026-12-24)
 
 
