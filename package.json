@@ -51,7 +51,7 @@
     "@mcp-b/webmcp-polyfill": "7.0.0",
     "@tailwindcss/vite": "4.3.5",
     "@washy-washy/core": "2.0.1",
-    "@washy-washy/pdf": "2.6.7",
+    "@washy-washy/pdf": "2.6.8",
     "astro": "7.5.1",
     "svelte": "5.60.2",
     "tailwindcss": "4.3.5"
