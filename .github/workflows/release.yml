@@ -43,7 +43,7 @@ jobs:
       # Not GITHUB_TOKEN: GitHub holds back every workflow on a pull request it
       # authored, so the release pull request could never go green. Not wrapped
       # in a retry action either; a failed run gets re-run by hand.
-      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
