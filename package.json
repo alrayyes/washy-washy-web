@@ -85,6 +85,6 @@
     "sort-package-json": "4.2.0",
     "svelte-check": "4.8.1",
     "typescript": "6.0.3",
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.0"
   }
 }
