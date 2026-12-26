@@ -427,7 +427,7 @@ jobs:
           COMMIT: ${{ github.sha }}
         run: |
           BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" bun scripts/assemble-reports.ts reports-in site/reports
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name == 'push'
         with:
           path: site/
