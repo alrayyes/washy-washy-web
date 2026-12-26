@@ -18,7 +18,10 @@ const step = Object.values(workflow.jobs)
   .find(({ name }) => name === "Wave it through once the checks are green");
 
 /** Runs the step with a fake `gh`; returns its exit code and each call it made. */
-function run({ armed = false, viewFails = false } = {}): { exit: number; calls: string[] } {
+function run({ armed = false, viewFails = false } = {}): {
+  exit: number | null;
+  calls: string[];
+} {
   const bin = mkdtempSync(join(tmpdir(), "fake-gh-"));
   const gh = join(bin, "gh");
   const log = join(bin, "calls");
