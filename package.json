@@ -59,7 +59,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@codecov/astro-plugin": "2.0.1",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
@@ -82,7 +82,7 @@
     "pdf-lib": "1.17.1",
     "playwright-core": "1.66.1",
     "sharp": "0.35.6",
-    "sort-package-json": "4.2.0",
+    "sort-package-json": "4.2.1",
     "svelte-check": "4.8.1",
     "typescript": "6.0.3",
     "wrangler": "4.176.0"
