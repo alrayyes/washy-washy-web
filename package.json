@@ -44,7 +44,7 @@
     "zod": "4.6.7"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.3",
+    "@astrojs/starlight": "0.43.4",
     "@astrojs/svelte": "9.1.7",
     "@fontsource-variable/inter": "6.0.0",
     "@fontsource-variable/space-grotesk": "6.0.0",
