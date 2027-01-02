@@ -46,8 +46,8 @@
   "dependencies": {
     "@astrojs/starlight": "0.43.3",
     "@astrojs/svelte": "9.1.7",
-    "@fontsource-variable/inter": "5.3.2",
-    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource-variable/inter": "6.0.0",
+    "@fontsource-variable/space-grotesk": "6.0.0",
     "@mcp-b/webmcp-polyfill": "7.1.2",
     "@tailwindcss/vite": "4.3.5",
     "@washy-washy/core": "2.0.1",
